@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GlorpBuddy</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.22/index.global.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.4/dist/chart.umd.min.js" defer></script>
+  <script src="{{ url_for('static', filename='app.js') }}" defer></script>
+</head>
+<body>
+  <header>
+    <h1>GlorpBuddy</h1>
+    <button id="add-entry" class="primary">Add time</button>
+  </header>
+
+  <main>
+    <section class="card"><div id="calendar"></div></section>
+
+    <aside class="card">
+      <div class="row">
+        <h2>Where your time went</h2>
+        <select id="chart-type" aria-label="Chart type">
+          <option value="bar">Bar chart</option>
+          <option value="doughnut">Circle graph</option>
+        </select>
+      </div>
+      <p id="summary"></p>
+      <div class="chart-box"><canvas id="chart" role="img" aria-label="Hours per category, also listed below"></canvas></div>
+
+      <h2>Categories</h2>
+      <p class="hint">Untick one to hide it from the calendar and chart.</p>
+      <ul id="categories"></ul>
+      <form id="category-form" class="row">
+        <input name="name" placeholder="New category" aria-label="Category name" maxlength="40" required>
+        <input name="color" type="color" value="#6a4ce2" aria-label="Category color">
+        <button>Add</button>
+      </form>
+    </aside>
+  </main>
+
+  <dialog id="entry-dialog">
+    <form id="entry-form">
+      <h2 id="entry-heading">Add time</h2>
+      <label>What did you do? <input name="title" maxlength="100" required></label>
+      <label>Category <select name="category_id" required></select></label>
+      <label>Date <input name="date" type="date" required></label>
+      <div class="row">
+        <label>Start time <input name="time" type="time" required></label>
+        <label>Hours <input name="hours" type="number" min="0.05" max="24" step="any" required></label>
+      </div>
+      <p id="entry-error" class="error" role="alert"></p>
+      <div class="row">
+        <button type="button" id="delete-entry" class="danger">Delete</button>
+        <span class="spacer"></span>
+        <button type="button" id="cancel-entry">Cancel</button>
+        <button class="primary">Save</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
